@@ -1,3 +1,3 @@
-# Aereopuertos alcanzables desde España
+# Vuelos minimos
 
 Proyecto grafos AED1 Ingenieria Informática
