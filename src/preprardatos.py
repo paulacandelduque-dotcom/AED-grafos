@@ -1,0 +1,51 @@
+import urllib.request
+import csv
+import os
+
+os.makedirs('data', exist_ok=True)
+
+#Descargamos archivos oficiales de OpenFlights si estos no existen en la carpeta data
+if not os.path.isfile('data/airports.dat'):
+    urllib.request.urlretrieve('https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat', 'data/airports.dat')
+if not os.path.isfile('data/routes.dat'):
+    urllib.request.urlretrieve('https://raw.githubusercontent.com/jpatokal/openflights/master/data/routes.dat', 'data/routes.dat')
+
+#Leemos los aereopuertos validos y les asignamos IDs correlativos: 0, 1, 2...
+id_a_numero = {}
+lista_iatas = []
+contador = 0
+with open('data/airports.dat', 'r', encoding='utf-8') as archivo_iatas:
+    lector_aeropuertos = csv.reader(archivo_iatas)
+    for fila in lector_aeropuertos:
+        id_original = fila[0]
+        iata = fila[4]  # Asumimos que la IATA está en la columna 5 (índice 4)
+        if iata != '\\N' and iata not in lista_iatas:  # Filtramos aeropuertos sin IATA y duplicados
+            id_a_numero[fila[0]] = contador
+            lista_iatas.append(iata)    
+            contador += 1
+
+#Guardamos la lista de códigos IATA ordenada por índice
+with open('data/lista_iatas.txt', 'w', encoding='utf-8') as archivo_iatas:
+    for iata in lista_iatas:
+        archivo_iatas.write(iata + '\n')
+
+# Leemos los vuelos directos (aristas únicass)
+aristas = set()
+with open('data/routes.dat', 'r', encoding='utf-8') as archivo_rutas:
+    lector_rutas = csv.reader(archivo_rutas)
+    for fila in lector_rutas:
+        id_origen = fila[3]  # Asumimos que el ID del aeropuerto de origen está en la columna 4 (índice 3)
+        id_destino = fila[5]  # Asumimos que el ID del aeropuerto de destino está en la columna 6 (índice 5)
+        if id_origen in id_a_numero and id_destino in id_a_numero:
+            u = id_a_numero[id_origen]
+            v= id_a_numero[id_destino]
+            if u!=v:  # Evitamos aristas de un aeropuerto a sí mismo     
+                aristas.add((u, v))
+
+#Escribimos el grafo en limpio para C++
+with open('data/grafo.txt', 'w', encoding='utf-8') as archivo_grafo:
+    archivo_grafo.write(f"{contador} {len(aristas)}\n")
+    for u, v in aristas:
+        archivo_grafo.write(f"{u} {v}\n")
+
+print(f"Grafo preparado: {contador} aeropuertos y {len(aristas)} vuelos directos.")
