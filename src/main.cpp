@@ -64,5 +64,15 @@ vector<int> buscarRutaMinimabfs(int origen, int destino) {
 
 //PROGRAMA PRINCIPAL
 int main() {
-
+     // Cargar códigos IATA
+    ifstream fichIatas("data/aeropuertos.txt");
+    if (!fichIatas.is_open()) {
+        cout << "Error: NO se puede abrir data/aeropuertos.txt" << endl;
+        return 1;
+    }
+    string codigo;
+    while (fichIatas >> codigo) {
+        iatas.push_back(codigo);
+    }
+    fichIatas.close();
 }
