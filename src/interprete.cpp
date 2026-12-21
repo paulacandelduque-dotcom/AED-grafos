@@ -14,11 +14,13 @@ string mayusculas(string codigo) {
 int Interprete::menu() {
     cout << "Opciones disponibles (indique el numero):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos." << endl;
     int opcion;
-    cin >> opcion;
-    int resultado = ejecutarOpcion((int) opcion);
+    
+    int resultado = -1;
     while(resultado == -1){
         cin >> opcion;
         resultado = ejecutarOpcion((int) opcion);
+        cin.clear();
+        cin.ignore(1000, '\n');
     }
     return resultado;
 }
@@ -62,7 +64,7 @@ int Interprete::mostrarRutaMinima() {
     vector<int> ruta = grafo.buscarRutaMinima(origen, destino);
     if (ruta.empty()) {
         cout << "No hay una ruta entre " << codigoOrigen << " y " << codigoDestino << endl;
-        return 1;
+        return 0;
     }
 
     cout << "Ruta: ";
@@ -74,5 +76,5 @@ int Interprete::mostrarRutaMinima() {
     }
     cout << endl;
     cout << "Numero de vuelos: " << ruta.size() - 1 << endl;
-    return 1;
+    return 0;
 }
