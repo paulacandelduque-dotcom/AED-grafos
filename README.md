@@ -7,10 +7,12 @@ Proyecto universitario de la asignatura de Algoritmos y Estructuras de Datos I. 
 - Prepara los datos de aeropuertos y rutas de OpenFlights.
 - Representa cada aeropuerto como un vértice y cada vuelo como una arista dirigida.
 - Busca una ruta con el menor número de vuelos mediante búsqueda en anchura (BFS).
+- Busca también la ruta de menor distancia mediante Dijkstra, usando la distancia
+  geográfica entre las coordenadas de cada par de aeropuertos conectados.
 - Muestra la ruta en la terminal y la guarda en `data/ruta.txt`.
 - Genera un mapa HTML de la ruta con Folium.
 
-La ruta mínima se refiere al **menor número de vuelos**, no a la menor distancia, duración o precio. La opción de ruta más corta en distancia que aparece en el menú todavía no está implementada.
+La ruta mínima en la opción 1 se refiere al **menor número de vuelos**. La opción 2 minimiza la suma de las distancias geográficas de cada vuelo; no tiene en cuenta duración, precio ni escalas.
 
 ## Requisitos
 
@@ -25,12 +27,6 @@ Se recomienda crear un entorno virtual e instalar Folium:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install folium
-```
-
-En Windows, activa el entorno con:
-
-```powershell
-.venv\Scripts\activate
 ```
 
 ## Uso

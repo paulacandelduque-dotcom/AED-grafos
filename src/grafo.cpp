@@ -1,22 +1,38 @@
 #include "grafo.h"
 
-#include <algorithm>
-#include <fstream>
+#include <algorithm> // ???
+#include <cmath>
+#include <fstream> // ???
 #include <queue>
+#include <sstream> // ???
 
 using namespace std;
 
-bool Grafo::cargar(const string& ficheroIatas, const string& ficheroGrafo) {
+double Grafo::distanciaEntre(int origen, int destino) {
+    const double radianesPorGrado = M_PI / 180.0;
+    const double radioTierraKm = 6371.0;
+
+    const double lat1 = aeropuertos[origen].latitud * radianesPorGrado;
+    const double lon1 = aeropuertos[origen].longitud * radianesPorGrado;
+    const double lat2 = aeropuertos[destino].latitud * radianesPorGrado;
+    const double lon2 = aeropuertos[destino].longitud * radianesPorGrado;
+
+    double cosenoAngulo = sin(lat1) * sin(lat2) + cos(lat1) * cos(lat2) * cos(lon2 - lon1);
+    cosenoAngulo = max(-1.0, min(1.0, cosenoAngulo));
+    return radioTierraKm* acos(cosenoAngulo);
+}
+
+bool Grafo::cargar(const string& ficheroIatas, const string& ficheroGrafo, const string& ficheroCoordenadas) {
     ifstream entradaIatas(ficheroIatas);
     if (!entradaIatas.is_open()) {
         return false;
     }
 
-    iatas.clear();
+    aeropuertos.clear();
     
     string codigo;
     while (entradaIatas >> codigo) {
-        iatas.push_back(codigo);
+        aeropuertos.push_back({codigo, 0.0, 0.0});
     }
     entradaIatas.close();
 
@@ -43,12 +59,41 @@ bool Grafo::cargar(const string& ficheroIatas, const string& ficheroGrafo) {
     }
     entradaGrafo.close();
 
-    return static_cast<int>(iatas.size()) == numeroAeropuertos;
+    if (static_cast<int>(aeropuertos.size()) != numeroAeropuertos) {
+        return false;
+    }
+
+    ifstream entradaCoordenadas(ficheroCoordenadas);
+    if (!entradaCoordenadas.is_open()) {
+        return false;
+    }
+
+    string linea;
+    getline(entradaCoordenadas, linea);  // Saltar cabecera
+    int indice = 0;
+    while (getline(entradaCoordenadas, linea)) {
+        if (indice >= numeroAeropuertos) {
+            return false;
+        }
+
+        istringstream fila(linea);
+        string codigo;
+        char separador;
+        if (!getline(fila, codigo, ',') || codigo != aeropuertos[indice].iata ||
+            !(fila >> aeropuertos[indice].latitud >> separador >>
+              aeropuertos[indice].longitud) ||
+            separador != ',') {
+            return false;
+        }
+        indice++;
+    }
+
+    return indice == numeroAeropuertos;
 }
 
 int Grafo::buscarIndice(const string& codigo) {
     for (int i = 0; i < numeroAeropuertos; i++) {
-        if (iatas[i] == codigo) {
+        if (aeropuertos[i].iata == codigo) {
             return i;
         }
     }
@@ -96,4 +141,45 @@ vector<int> Grafo::buscarRutaMinima(int origen, int destino) {
     reverse(ruta.begin(), ruta.end());
 
     return ruta;
+}
+
+RutaConDistancia Grafo::buscarRutaMenorDistancia(int origen, int destino) {
+    vector<double> distancias(numeroAeropuertos, -1.0);
+    vector<int> predecesor(numeroAeropuertos, -1);
+    vector<bool> visitado(numeroAeropuertos, false);
+
+    distancias[origen] = 0.0;
+
+    for (int i = 0; i < numeroAeropuertos; i++) {
+        int actual = -1;
+
+        for (int aeropuerto = 0; aeropuerto < numeroAeropuertos; aeropuerto++) {
+            if (!visitado[aeropuerto] && distancias[aeropuerto] >= 0 &&
+                (actual == -1 || distancias[aeropuerto] < distancias[actual])) {
+                actual = aeropuerto;
+            }
+        }
+
+        if (actual == -1) break;
+
+        visitado[actual] = true;
+        if (actual == destino) break;
+
+        for (int vecino : adyacencias[actual]) {
+            const double distanciaNueva = distancias[actual] + distanciaEntre(actual, vecino);
+            if (!visitado[vecino] && (distancias[vecino] < 0 || distanciaNueva < distancias[vecino])) {
+                distancias[vecino] = distanciaNueva;
+                predecesor[vecino] = actual;
+            }
+        }
+    }
+
+    if (distancias[destino] < 0) return {{}, 0.0};
+
+    vector<int> ruta;
+    for (int aeropuerto = destino; aeropuerto != -1; aeropuerto = predecesor[aeropuerto])
+        ruta.push_back(aeropuerto);
+
+    reverse(ruta.begin(), ruta.end());
+    return {ruta, distancias[destino]};
 }

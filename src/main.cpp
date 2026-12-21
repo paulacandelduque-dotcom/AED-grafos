@@ -7,7 +7,7 @@ using namespace std;
 
 int main() {
     Grafo grafo;
-    if (!grafo.cargar("data/lista_iatas.txt", "data/grafo.txt")) {
+    if (!grafo.cargar("data/lista_iatas.txt", "data/grafo.txt", "data/coordenadas.csv")) {
         cout << "Error: no se pudieron cargar los datos del grafo" << endl;
         return 1;
     }

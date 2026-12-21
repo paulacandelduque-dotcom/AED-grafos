@@ -66,3 +66,9 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Generated graph data
+/data/lista_iatas.txt
+/data/grafo.txt
+/data/coordenadas.csv
+/data/ruta.txt
