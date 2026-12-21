@@ -29,7 +29,7 @@ with open('data/lista_iatas.txt', 'w', encoding='utf-8') as archivo_iatas:
     for iata in lista_iatas:
         archivo_iatas.write(iata + '\n')
 
-# Leemos los vuelos directos (aristas únicass)
+# Leemos los vuelos directos (aristas únicas)
 aristas = set()
 with open('data/routes.dat', 'r', encoding='utf-8') as archivo_rutas:
     lector_rutas = csv.reader(archivo_rutas)

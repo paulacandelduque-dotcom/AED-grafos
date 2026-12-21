@@ -1,0 +1,78 @@
+#include "interprete.h"
+#include <iostream>
+
+using namespace std;
+
+string mayusculas(string codigo) {
+    for (int i = 0; i < codigo.length(); i++) {
+        codigo[i] = toupper(codigo[i]);
+    }
+
+    return codigo;
+}
+
+int Interprete::menu() {
+    cout << "Opciones disponibles (indique el numero):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos." << endl;
+    int opcion;
+    cin >> opcion;
+    int resultado = ejecutarOpcion((int) opcion);
+    while(resultado == -1){
+        cin >> opcion;
+        resultado = ejecutarOpcion((int) opcion);
+    }
+    return resultado;
+}
+
+int Interprete::ejecutarOpcion(int opcion) {
+    switch(opcion){
+        case 1:
+            return mostrarRutaMinima();
+
+        
+
+        default: 
+            cout << "Entrada invalida. Por favor, intentelo de nuevo." << endl;
+            return -1;
+    }
+}
+
+int Interprete::mostrarRutaMinima() {
+    string codigoOrigen;
+    string codigoDestino;
+    cout << "Aeropuerto de origen (IATA): ";
+    cin >> codigoOrigen;
+    cout << "Aeropuerto de destino (IATA): ";
+    cin >> codigoDestino;
+
+    codigoOrigen = mayusculas(codigoOrigen);
+    codigoDestino = mayusculas(codigoDestino);
+
+    int origen = grafo.buscarIndice(codigoOrigen);
+    int destino = grafo.buscarIndice(codigoDestino);
+
+    if (origen == -1) {
+        cout << "Origen no encontrado: " << codigoOrigen << endl;
+        return 1;
+    }
+    if (destino == -1) {
+        cout << "Destino no encontrado: " << codigoDestino << endl;
+        return 1;
+    }
+
+    vector<int> ruta = grafo.buscarRutaMinima(origen, destino);
+    if (ruta.empty()) {
+        cout << "No hay una ruta entre " << codigoOrigen << " y " << codigoDestino << endl;
+        return 1;
+    }
+
+    cout << "Ruta: ";
+    for (int i = 0; i < static_cast<int>(ruta.size()); i++) {
+        if (i > 0) {
+            cout << " -> ";
+        }
+        cout << grafo.obtenerIata(ruta[i]);
+    }
+    cout << endl;
+    cout << "Numero de vuelos: " << ruta.size() - 1 << endl;
+    return 1;
+}

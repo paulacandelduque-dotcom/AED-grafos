@@ -1,0 +1,13 @@
+#include "grafo.h"
+
+class Interprete{
+    private:
+        Grafo& grafo;
+    public:
+        Interprete(Grafo& g): grafo(g) {}
+        int menu();
+        int ejecutarOpcion(int opcion);
+        int mostrarRutaMinima();
+};
+
+string mayusculas(string codigo);
