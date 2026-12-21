@@ -80,5 +80,3 @@ src/
 visualizarMapa.py             Generación del mapa HTML con Folium.
 data/                         Datos originales y archivos generados.
 ```
-
-La búsqueda BFS tiene un coste de `O(V + E)`, donde `V` es el número de aeropuertos y `E` el número de vuelos directos del grafo.
