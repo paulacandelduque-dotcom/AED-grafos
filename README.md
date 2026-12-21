@@ -68,15 +68,3 @@ Si el entorno virtual está activado, también puedes ejecutar `python visualiza
 | `data/coordenadas.csv` | Código IATA, latitud y longitud de cada aeropuerto. |
 
 Al buscar una ruta, el programa escribe sus códigos IATA, uno por línea, en `data/ruta.txt`. `visualizarMapa.py` usa ese archivo y `data/coordenadas.csv` para generar el mapa.
-
-## Estructura del proyecto
-
-```text
-src/
-  grafo.h, grafo.cpp          Representación del grafo, carga de datos y BFS.
-  interprete.h, interprete.cpp Menú, entrada del usuario y salida de la ruta.
-  main.cpp                    Punto de entrada del programa.
-  preparardatos.py            Preparación de los datos de OpenFlights.
-visualizarMapa.py             Generación del mapa HTML con Folium.
-data/                         Datos originales y archivos generados.
-```
