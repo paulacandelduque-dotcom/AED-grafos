@@ -1,10 +1,10 @@
 #include "grafo.h"
 
-#include <algorithm> // ???
+#include <algorithm> 
 #include <cmath>
-#include <fstream> // ???
+#include <fstream> 
 #include <queue>
-#include <sstream> // ???
+#include <sstream> 
 
 using namespace std;
 
@@ -12,10 +12,10 @@ double Grafo::distanciaEntre(int origen, int destino) {
     const double radianesPorGrado = M_PI / 180.0;
     const double radioTierraKm = 6371.0;
 
-    const double lat1 = aeropuertos[origen].latitud * radianesPorGrado;
-    const double lon1 = aeropuertos[origen].longitud * radianesPorGrado;
-    const double lat2 = aeropuertos[destino].latitud * radianesPorGrado;
-    const double lon2 = aeropuertos[destino].longitud * radianesPorGrado;
+    double lat1 = aeropuertos[origen].latitud * radianesPorGrado;
+    double lon1 = aeropuertos[origen].longitud * radianesPorGrado;
+    double lat2 = aeropuertos[destino].latitud * radianesPorGrado;
+    double lon2 = aeropuertos[destino].longitud * radianesPorGrado;
 
     double cosenoAngulo = sin(lat1) * sin(lat2) + cos(lat1) * cos(lat2) * cos(lon2 - lon1);
     cosenoAngulo = max(-1.0, min(1.0, cosenoAngulo));

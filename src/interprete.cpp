@@ -1,6 +1,7 @@
 #include "interprete.h"
 #include <fstream>
 #include <iostream>
+#include <cctype>
 
 using namespace std;
 
