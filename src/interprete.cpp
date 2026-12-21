@@ -1,4 +1,5 @@
 #include "interprete.h"
+#include <fstream>
 #include <iostream>
 
 using namespace std;
@@ -39,6 +40,12 @@ int Interprete::ejecutarOpcion(int opcion) {
 }
 
 int Interprete::mostrarRutaMinima() {
+    ofstream archivoRuta("data/ruta.txt");
+    if (!archivoRuta.is_open()) {
+        cout << "Error: no se pudo crear data/ruta.txt" << endl;
+        return 1;
+    }
+
     string codigoOrigen;
     string codigoDestino;
     cout << "Aeropuerto de origen (IATA): ";
@@ -65,6 +72,15 @@ int Interprete::mostrarRutaMinima() {
     if (ruta.empty()) {
         cout << "No hay una ruta entre " << codigoOrigen << " y " << codigoDestino << endl;
         return 0;
+    }
+
+    for (int aeropuerto : ruta) {
+        archivoRuta << grafo.obtenerIata(aeropuerto) << endl;
+    }
+    archivoRuta.close();
+    if (!archivoRuta) {
+        cout << "Error: no se pudo escribir data/ruta.txt" << endl;
+        return 1;
     }
 
     cout << "Ruta: ";

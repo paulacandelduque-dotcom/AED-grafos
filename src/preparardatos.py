@@ -13,6 +13,7 @@ if not os.path.isfile('data/routes.dat'):
 #Leemos los aereopuertos validos y les asignamos IDs correlativos: 0, 1, 2...
 id_a_numero = {}
 lista_iatas = []
+coordenadas = []
 contador = 0
 with open('data/airports.dat', 'r', encoding='utf-8') as archivo_iatas:
     lector_aeropuertos = csv.reader(archivo_iatas)
@@ -21,13 +22,21 @@ with open('data/airports.dat', 'r', encoding='utf-8') as archivo_iatas:
         iata = fila[4]  # Asumimos que la IATA está en la columna 5 (índice 4)
         if iata != '\\N' and iata not in lista_iatas:  # Filtramos aeropuertos sin IATA y duplicados
             id_a_numero[fila[0]] = contador
-            lista_iatas.append(iata)    
+            lista_iatas.append(iata)
+            coordenadas.append((fila[6], fila[7]))  # Latitud y longitud
             contador += 1
 
 #Guardamos la lista de códigos IATA ordenada por índice
 with open('data/lista_iatas.txt', 'w', encoding='utf-8') as archivo_iatas:
     for iata in lista_iatas:
         archivo_iatas.write(iata + '\n')
+
+# Guardamos las coordenadas asociadas a cada código IATA
+with open('data/coordenadas.csv', 'w', encoding='utf-8', newline='') as archivo_coordenadas:
+    escritor = csv.writer(archivo_coordenadas)
+    escritor.writerow(['iata', 'latitud', 'longitud'])
+    for iata, (latitud, longitud) in zip(lista_iatas, coordenadas):
+        escritor.writerow([iata, latitud, longitud])
 
 # Leemos los vuelos directos (aristas únicas)
 aristas = set()
