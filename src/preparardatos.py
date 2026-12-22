@@ -4,7 +4,7 @@ import os
 
 os.makedirs('data', exist_ok=True)
 
-#Descargamos archivos oficiales de OpenFlights si estos no existen en la carpeta data
+# Descargamos archivos oficiales de OpenFlights si estos no existen en la carpeta data
 if not os.path.isfile('data/airports.dat'):
     urllib.request.urlretrieve('https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat', 'data/airports.dat')
 if not os.path.isfile('data/routes.dat'):

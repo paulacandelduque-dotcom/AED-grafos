@@ -14,7 +14,7 @@ string mayusculas(string codigo) {
 }
 
 int Interprete::menu() {
-    cout << "Opciones disponibles (indique el numero):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos." << endl;
+    cout << "\nOpciones disponibles (indique el numero):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos." << endl;
     int opcion;
     
     int resultado = -1;
@@ -24,6 +24,7 @@ int Interprete::menu() {
         cin.clear();
         cin.ignore(1000, '\n');
     }
+    
     return resultado;
 }
 
@@ -81,15 +82,11 @@ int Interprete::mostrarRutaMinima() {
         return 1;
     }
 
-    cout << "Ruta: ";
-    for (int i = 0; i < static_cast<int>(ruta.size()); i++) {
-        if (i > 0) {
-            cout << " -> ";
-        }
-        cout << grafo.obtenerIata(ruta[i]);
-    }
-    cout << endl;
-    cout << "Numero de vuelos: " << ruta.size() - 1 << endl;
+    cout << "Ruta: " << grafo.obtenerIata(ruta[0]);
+    for (int i = 1; i < (int)ruta.size(); i++) 
+        cout << " -> " << grafo.obtenerIata(ruta[i]);
+    
+    cout << "\nNº de vuelos: " << ruta.size() - 1 << endl;
     return 0;
 }
 
@@ -122,11 +119,9 @@ int Interprete::mostrarRutaMenorDistancia() {
         return 1;
     }
 
-    const RutaConDistancia resultado =
-        grafo.buscarRutaMenorDistancia(origen, destino);
+    RutaConDistancia resultado = grafo.buscarRutaMenorDistancia(origen, destino);
     if (resultado.aeropuertos.empty()) {
-        cout << "No hay una ruta entre " << codigoOrigen << " y "
-             << codigoDestino << endl;
+        cout << "No hay una ruta entre " << codigoOrigen << " y " << codigoDestino << endl;
         return 0;
     }
 
@@ -139,14 +134,10 @@ int Interprete::mostrarRutaMenorDistancia() {
         return 1;
     }
 
-    cout << "Ruta: ";
-    for (int i = 0; i < static_cast<int>(resultado.aeropuertos.size()); i++) {
-        if (i > 0) {
-            cout << " -> ";
-        }
-        cout << grafo.obtenerIata(resultado.aeropuertos[i]);
+    cout << "Ruta: " << grafo.obtenerIata(resultado.aeropuertos[0]);
+    for (int i = 1; i < (int)resultado.aeropuertos.size(); i++) {
+        cout << " -> " << grafo.obtenerIata(resultado.aeropuertos[i]);
     }
-    cout << endl;
-    cout << "Distancia total: " << resultado.distanciaKm << " km" << endl;
+    cout << "\nDistancia total: " << resultado.distanciaKm << " km" << endl;
     return 0;
 }

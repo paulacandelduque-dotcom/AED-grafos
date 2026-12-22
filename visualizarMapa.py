@@ -1,13 +1,10 @@
 import csv
 from pathlib import Path
-
 import folium
-
 
 CARPETA_DATOS = Path(__file__).resolve().parent / "data"
 
-
-def main():
+if __name__ == "__main__":
     archivo_coordenadas = CARPETA_DATOS / "coordenadas.csv"
     archivo_ruta = CARPETA_DATOS / "ruta.txt"
 
@@ -54,7 +51,3 @@ def main():
     archivo_mapa = "ruta.html"
     mapa.save(archivo_mapa)
     print(f"Mapa creado: {archivo_mapa}")
-
-
-if __name__ == "__main__":
-    main()

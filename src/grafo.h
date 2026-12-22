@@ -6,31 +6,31 @@
 
 using namespace std;
 
-struct RutaConDistancia {
-    vector<int> aeropuertos;
-    double distanciaKm;
-};
-
 struct Aeropuerto {
     string iata;
     double latitud;
     double longitud;
 };
 
+struct RutaConDistancia {
+    vector<int> aeropuertos;
+    double distanciaKm;
+};
+
 class Grafo {
 private:
     int numeroAeropuertos;
-    vector<vector<int>> adyacencias;
     vector<Aeropuerto> aeropuertos;
+    vector<vector<int>> adyacencias;
 
 public:
     Grafo() { numeroAeropuertos = 0; }
     bool cargar(const string& ficheroIatas, const string& ficheroGrafo, const string& ficheroCoordenadas);
-    int buscarIndice(const string& codigo);
+    int buscarIndice(string& codigo);
+    string obtenerIata(int indice) { return aeropuertos[indice].iata; }
     vector<int> buscarRutaMinima(int origen, int destino);
     double distanciaEntre(int origen, int destino);
     RutaConDistancia buscarRutaMenorDistancia(int origen, int destino);
-    string obtenerIata(int indice) { return aeropuertos[indice].iata; }
 };
 
 #endif
