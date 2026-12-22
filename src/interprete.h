@@ -13,3 +13,4 @@ class Interprete{
 };
 
 string mayusculas(string codigo);
+void mensajeInicial();

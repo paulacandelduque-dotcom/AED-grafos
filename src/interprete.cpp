@@ -13,12 +13,16 @@ string mayusculas(string codigo) {
     return codigo;
 }
 
+void mensajeInicial() {
+    cout << "\nOpciones disponibles (indique el número):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos.\n3) Mostrar tabla de códigos IATA.\n4) Salir." << endl;
+}
+
 int Interprete::menu() {
-    cout << "\nOpciones disponibles (indique el numero):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos.\n3) Mostrar tabla de códigos IATA.\n4) Salir." << endl;
+    mensajeInicial();
     int opcion;
     
-    int resultado = -1;
-    while(resultado == -1){
+    int resultado = -2;
+    while(resultado == -2){
         cin >> opcion;
         resultado = ejecutarOpcion((int) opcion);
         cin.clear();
@@ -35,8 +39,9 @@ int Interprete::ejecutarOpcion(int opcion) {
         case 3: return mostrarTablaIATA();
         case 4: return 0;
         default: 
-            cout << "Entrada invalida. Por favor, intentelo de nuevo." << endl;
-            return -1;
+            cout << "Entrada inválida. Por favor, inténtelo de nuevo." << endl;
+            mensajeInicial();
+            return -2;
     }
 }
 
@@ -151,6 +156,6 @@ int Interprete::mostrarTablaIATA() {
         cout << "No se pudo abrir data/iata.html" << endl;
     }
 
-    cout << "\nOpciones disponibles (indique el numero):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos.\n3) Mostrar tabla de códigos IATA." << endl;
-    return -1;
+    mensajeInicial();
+    return -2;
 }
