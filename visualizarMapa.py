@@ -36,7 +36,8 @@ if __name__ == "__main__":
         )
 
     puntos = [coordenadas[codigo] for codigo in codigos_ruta]
-    mapa = folium.Map(location=puntos[0], zoom_start=4)
+    mapa = folium.Map(location=puntos[0], zoom_start=4, tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    attr="Tiles © Esri")
 
     if len(puntos) > 1:
         folium.PolyLine(puntos, color="red", weight=4).add_to(mapa)
