@@ -59,7 +59,8 @@ Después de encontrar una ruta (mediante el uso de la opción `1` o `2`), genera
 .venv/bin/python visualizarMapa.py
 ```
 
-Si el entorno virtual está activado, también puedes ejecutar `python visualizarMapa.py`. El programa crea `ruta.html` en la carpeta raíz del proyecto; ábrelo en un navegador. El mapa base necesita conexión a Internet.
+Si el entorno virtual está activado, también puedes ejecutar `python visualizarMapa.py`. 
+El programa crea `ruta.html` en la carpeta raíz del proyecto. El mapa debería abrirse directamente en el navegador. Si esto no ocurre, abrelo manualmente. El mapa base necesita conexión a Internet.
 
 ## Datos generados
 
