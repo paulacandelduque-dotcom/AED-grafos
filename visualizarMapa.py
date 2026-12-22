@@ -1,6 +1,7 @@
 import csv
 from pathlib import Path
 import folium
+import webbrowser
 
 CARPETA_DATOS = Path(__file__).resolve().parent / "data"
 
@@ -50,4 +51,6 @@ if __name__ == "__main__":
 
     archivo_mapa = "rutaVisual.html"
     mapa.save(archivo_mapa)
+    ruta_html = Path(archivo_mapa).resolve()
+    webbrowser.open(ruta_html.as_uri())
     print(f"Mapa creado: {archivo_mapa}")
