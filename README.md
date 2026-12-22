@@ -29,7 +29,7 @@ source .venv/bin/activate
 python -m pip install folium
 ```
 
-## Uso
+## Uso (Linux)
 
 Desde la carpeta raíz del proyecto:
 
