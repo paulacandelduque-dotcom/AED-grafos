@@ -62,6 +62,8 @@ Después de encontrar una ruta (mediante el uso de la opción `1` o `2`), genera
 Si el entorno virtual está activado, también puedes ejecutar `python visualizarMapa.py`. 
 El programa crea `rutaVisual.html` en la carpeta raíz del proyecto. El mapa debería abrirse directamente en el navegador. Si esto no ocurre, abrelo manualmente. El mapa base necesita conexión a Internet.
 
+Nota: si no se tiene previamente abierto una pestaña de Firefox, Chrome, o el navegador que uses, puede ser que el programa se pille al ejecutar la opción 3. Para solucionarlo, tan solo cierre el navegador, o tenlo previamente abierto.
+
 ## Datos generados
 
 `src/preparardatos.py` descarga `airports.dat` y `routes.dat` de OpenFlights si no están ya en `data/`, y genera:
