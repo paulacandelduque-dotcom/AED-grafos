@@ -14,7 +14,7 @@ string mayusculas(string codigo) {
 }
 
 int Interprete::menu() {
-    cout << "\nOpciones disponibles (indique el numero):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos." << endl;
+    cout << "\nOpciones disponibles (indique el numero):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos.\n3) Mostrar tabla de códigos IATA.\n4) Salir." << endl;
     int opcion;
     
     int resultado = -1;
@@ -32,6 +32,8 @@ int Interprete::ejecutarOpcion(int opcion) {
     switch(opcion){
         case 1: return mostrarRutaMinima();
         case 2: return mostrarRutaMenorDistancia();
+        case 3: return mostrarTablaIATA();
+        case 4: return 0;
         default: 
             cout << "Entrada invalida. Por favor, intentelo de nuevo." << endl;
             return -1;
@@ -140,4 +142,15 @@ int Interprete::mostrarRutaMenorDistancia() {
     }
     cout << "\nDistancia total: " << resultado.distanciaKm << " km" << endl;
     return 0;
+}
+
+int Interprete::mostrarTablaIATA() {
+    int resultado = system("xdg-open data/iata.html");
+
+    if (resultado != 0) {
+        cout << "No se pudo abrir data/iata.html" << endl;
+    }
+
+    cout << "\nOpciones disponibles (indique el numero):\n1) Ruta con el menor nº de vuelos posibles entre 2 aeropuertos.\n2) Ruta más corta (en distancia) entre 2 aeropuertos.\n3) Mostrar tabla de códigos IATA." << endl;
+    return -1;
 }

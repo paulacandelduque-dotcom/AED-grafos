@@ -9,6 +9,7 @@ class Interprete{
         int ejecutarOpcion(int opcion);
         int mostrarRutaMinima();
         int mostrarRutaMenorDistancia();
+        int mostrarTablaIATA();
 };
 
 string mayusculas(string codigo);

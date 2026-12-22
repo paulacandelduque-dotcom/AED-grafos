@@ -4,15 +4,23 @@ Proyecto universitario de la asignatura de Algoritmos y Estructuras de Datos I. 
 
 ## Qué hace
 
-- Prepara los datos de aeropuertos y rutas de OpenFlights.
+- Descarga y prepara los datos de aeropuertos y rutas de OpenFlights.
 - Representa cada aeropuerto como un vértice y cada vuelo como una arista dirigida.
-- Busca una ruta con el menor número de vuelos mediante búsqueda en anchura (BFS).
-- Busca también la ruta de menor distancia mediante Dijkstra, usando la distancia
-  geográfica entre las coordenadas de cada par de aeropuertos conectados.
-- Muestra la ruta en la terminal y la guarda en `data/ruta.txt`.
-- Genera un mapa HTML de la ruta con Folium.
+- **Busca la ruta con el menor número de vuelos mediante BFS.**
+- **Busca la ruta de menor distancia mediante Dijkstra.**
+- Calcula las distancias mediante las coordenadas geográficas de los aeropuertos.
+- Permite consultar los códigos IATA, las ciudades y los países en una tabla HTML.
+- Muestra la ruta encontrada en la terminal y la guarda en `data/ruta.txt`.
+- Genera un mapa HTML interactivo de la ruta mediante Folium.
 
-La ruta mínima en la opción 1 se refiere al **menor número de vuelos**. La opción 2 minimiza la suma de las distancias geográficas de cada vuelo; no tiene en cuenta duración, precio ni escalas.
+## Opciones del programa
+
+1. Ruta con el menor número de vuelos posibles.
+2. Ruta con la menor distancia geográfica total.
+3. Mostrar la tabla de códigos IATA, ciudades y países.
+4. Salir del programa.
+
+La opción 2 minimiza la suma de las distancias geográficas de los vuelos. No tiene en cuenta precios, duraciones ni horarios.
 
 ## Requisitos
 
@@ -37,7 +45,7 @@ Desde la carpeta raíz del proyecto:
 make ejecutar
 ```
 
-El comando prepara los datos, compila el programa y lo ejecuta. Elige la opción `1` e introduce los códigos IATA de origen y destino, por ejemplo:
+El comando prepara los datos, compila el programa y lo ejecuta. Tras ello, eliges la opcíón que se desee. Por ejemplo, elige la opción `1` e introduce los códigos IATA de origen y destino:
 
 ```text
 1
@@ -45,7 +53,7 @@ MAD
 JFK
 ```
 
-Después de encontrar una ruta, genera el mapa con:
+Después de encontrar una ruta (mediante el uso de la opción `1` o `2`), genera el mapa con:
 
 ```bash
 .venv/bin/python visualizarMapa.py
@@ -62,5 +70,6 @@ Si el entorno virtual está activado, también puedes ejecutar `python visualiza
 | `data/lista_iatas.txt` | Códigos IATA en el mismo orden que los vértices del grafo. |
 | `data/grafo.txt` | Número de aeropuertos y vuelos, seguido de las aristas del grafo. |
 | `data/coordenadas.csv` | Código IATA, latitud y longitud de cada aeropuerto. |
-
-Al buscar una ruta, el programa escribe sus códigos IATA, uno por línea, en `data/ruta.txt`. `visualizarMapa.py` usa ese archivo y `data/coordenadas.csv` para generar el mapa.
+| `data/iata.html` | Tabla con códigos IATA, ciudades y países. |
+| `data/ruta.txt` | Códigos IATA de la última ruta encontrada. |
+| `rutaVisual.html` | Mapa HTML de la última ruta encontrada. |

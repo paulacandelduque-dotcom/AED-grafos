@@ -48,6 +48,6 @@ if __name__ == "__main__":
             tooltip=codigo,
         ).add_to(mapa)
 
-    archivo_mapa = "ruta.html"
+    archivo_mapa = "rutaVisual.html"
     mapa.save(archivo_mapa)
     print(f"Mapa creado: {archivo_mapa}")
